@@ -1,2 +1,1 @@
-# ft_printf
-Implementation of ft_printf from The C standard library for 42 curriculum.
+*This project has been created as part of the 42 curriculum by ajeremy*
