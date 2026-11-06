@@ -6,6 +6,6 @@
 #include <stdarg.h>
 #include "libft.h"
 
-int ft_printf(const char *format, ...);
+int ft_printf(const char *, ...);
 
 #endif /* FT_PRINTF */
