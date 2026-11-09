@@ -1,17 +1,27 @@
 #include "libft.h"
 #include "ft_printf.h"
-/*
-typedef union args_val
-{
-	int number;
-	float decimal;
-	double bigger_decimal;
-	char ch;
-	char *string;
-	unsigned 
-}
-*/
+
 int ft_printf(const char *format, ...)
 {
-	return (ft_strlen(format));
+	size_t total_length;
+	const char *p;
+	va_list args;
+
+	va_start(args, format);
+	p = format;
+	while (*p)
+	{
+		if (*(p++) == '%')
+		{
+			if (*p == '%')
+			{
+				ft_putchar_fd('%', STDOUT);
+				total_length++;
+			}
+		}
+		else
+			ft_putchar(*p, STDOUT);
+		p++;
+	}
+	return (total_length);
 }

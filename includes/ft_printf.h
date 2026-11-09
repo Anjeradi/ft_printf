@@ -8,4 +8,5 @@
 
 int ft_printf(const char *, ...);
 
+
 #endif /* FT_PRINTF */
