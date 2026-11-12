@@ -1,7 +1,8 @@
+#include <stdio.h>
 #include "../libft/libft.h"
 
 int main(void)
 {
-	ft_putnbr_fd(42, STDOUT);
+	printf("%p",NULL);
 	return 0;
 }
