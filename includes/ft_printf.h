@@ -18,7 +18,10 @@
 # include <stdarg.h>
 # include "libft.h"
 
-typedef union t_arg_val
+# define STDOUT 1
+# define HEX_DIGITS "0123456789abcdef"
+
+typedef union t_arg_var
 {
 	int				s_number;
 	char			ch;
@@ -28,5 +31,9 @@ typedef union t_arg_val
 }					t_arg_var;
 
 int	ft_printf(const char *format, ...);
-
-#endif /* FT_PRINTF */
+int my_putstr(const char *s);
+int my_putchar(const char ch);
+int s_putnbr(int nbr);
+int	count_digits(int nbr);
+int	   num_to_hex(char *hex_num, unsigned long long number);
+#endif /* FT_PRINTF_H */
