@@ -1,5 +1,5 @@
 CC = cc
-CFLAGS = -Wall -Werror -Wextra -g
+CFLAGS = -Wall -Werror -Wextra
 NAME = libftprintf.a
 SRC = src/ft_printf.c src/number_management.c \
 		src/string_management.c src/utils.c \
