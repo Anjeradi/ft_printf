@@ -8,7 +8,7 @@ int	my_putchar(const char ch)
 int	my_putstr(const char *s)
 {
 	if (!s)
-		return (0);
+		return (my_putstr("(null)"));
 	return (write(STDOUT, s, my_strlen(s)));
 }
 

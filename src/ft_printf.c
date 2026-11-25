@@ -45,3 +45,18 @@ static int	print_arg(char ch, va_list *args)
 	else
 		return (print_unkn_format(ch));
 }
+
+/*
+#include <stdio.h>
+
+int main(void)
+{
+	int ch_read;
+	int normal;
+	
+	ch_read = ft_printf("%s\n", NULL);
+	normal = printf("%s\n", (char*)NULL);
+	printf("%d, %d\n", ch_read, normal);
+	return (0);
+}
+*/

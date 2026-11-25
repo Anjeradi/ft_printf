@@ -94,3 +94,9 @@ Then execute it:
 
 - PRINTF under the hood on [YouTube](https://youtu.be/Dypp3YjnWCU) - dr Jonas Birch
 - The C Programming Language - Brian Kernighan and Dennis Ritchie
+- How to create functions with variable number of arguments on [YouTube](https://youtu.be/3iX9a_l9W9Y) - Portfolio Courses
+- [The Linux Man Pages](https://man7.org/linux/man-pages/)
+
+## AI Usage
+
+AI has been used in this project to format this README file.

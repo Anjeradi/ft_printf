@@ -34,6 +34,8 @@ int	print_addr(void *addr)
 	int digit_count;
 	char *hex_number;
 
+	if (!addr)
+		return (my_putstr("(nil)"));
 	addr_number = (unsigned long long)addr;
 	digit_count = count_hex_digits(addr_number) + 2;
 	hex_number = malloc(digit_count + 1);
