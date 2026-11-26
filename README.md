@@ -58,7 +58,7 @@ The Makefile provides the following rules:
 | `make` / `make all` | Compiles the project and creates the library. |
 | `make clean` | Removes object files (`.o`). |
 | `make fclean` | Removes object files and the compiled library. |
-| `make re` | Recompiles the library |
+| `make re` | Recompiles the library. |
 
 ### Usage
 
