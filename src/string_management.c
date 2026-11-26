@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   string_management.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ajeremy <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/26 16:13:52 by ajeremy           #+#    #+#             */
+/*   Updated: 2026/11/26 16:14:19 by ajeremy          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../includes/ft_printf.h"
 
 int	my_putchar(const char ch)
@@ -14,7 +26,7 @@ int	my_putstr(const char *s)
 
 int	print_unkn_format(char ch)
 {
-	char str[3];
+	char	str[3];
 
 	str[0] = '%';
 	str[1] = ch;

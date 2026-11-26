@@ -1,8 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   hex_management.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ajeremy <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/26 16:06:15 by ajeremy           #+#    #+#             */
+/*   Updated: 2026/11/26 16:09:02 by ajeremy          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../includes/ft_printf.h"
 
 static int			count_hex_digits(unsigned long long nbr);
 static unsigned int	my_islower(char ch);
-static void			build_addr_number(char *hex_number, unsigned long long addr_number, int digit_count);
+static void			build_addr_number(char *hex_number,
+						unsigned long long addr_number, int digit_count);
 
 int	dec_to_hex(char ch, unsigned int nbr)
 {
@@ -30,9 +43,9 @@ int	dec_to_hex(char ch, unsigned int nbr)
 
 int	print_addr(void *addr)
 {
-	unsigned long long addr_number;
-	int digit_count;
-	char *hex_number;
+	unsigned long long	addr_number;
+	int					digit_count;
+	char				*hex_number;
 
 	if (!addr)
 		return (my_putstr("(nil)"));
@@ -49,7 +62,7 @@ int	print_addr(void *addr)
 
 static int	count_hex_digits(unsigned long long nbr)
 {
-	int hex_count;
+	int	hex_count;
 
 	hex_count = 0;
 	while (nbr > 0)
@@ -65,7 +78,8 @@ static unsigned int	my_islower(char ch)
 	return (ch >= 'a' && ch <= 'z');
 }
 
-static void	build_addr_number(char *hex_number, unsigned long long addr_number, int digit_count)
+static void	build_addr_number(char *hex_number,
+					unsigned long long addr_number, int digit_count)
 {
 	hex_number[digit_count] = '\0';
 	while (addr_number > 0)

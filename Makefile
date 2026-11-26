@@ -12,9 +12,6 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	ar rcs $@ $^
 
-prueba: src/prueba.c $(OBJ)
-	$(CC) $(CFLAGS) $^ -o $@
-
 %.o: %.c include/ft_printf.h
 	$(CC) $(CFLAGS) -c $< -o $@
 

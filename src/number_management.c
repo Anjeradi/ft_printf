@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   number_management.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ajeremy <marvin@42.fr>                     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/26 16:09:16 by ajeremy           #+#    #+#             */
+/*   Updated: 2026/11/26 16:13:04 by ajeremy          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../includes/ft_printf.h"
 
 static char	*build_signed_number(int nbr, int size, int is_negative);
@@ -6,14 +18,14 @@ static char	*build_unsigned_number(unsigned int nbr, int size);
 /* signed number functions */
 int	signed_putnbr(int nbr)
 {
-	char *number;
-	int digit_count;
-	int is_negative;
+	char	*number;
+	int		digit_count;
+	int		is_negative;
 
 	digit_count = s_cdigits(nbr);
 	is_negative = 1;
 	if (nbr < 0)
-	{	
+	{
 		digit_count++;
 		is_negative = -1;
 	}
@@ -27,10 +39,10 @@ int	signed_putnbr(int nbr)
 
 static char	*build_signed_number(int nbr, int size, int is_negative)
 {
-	char *number;
-	
+	char	*number;
+
 	number = malloc(size + 1);
-	if(!number)
+	if (!number)
 		return (NULL);
 	while (nbr != 0)
 	{
@@ -45,8 +57,8 @@ static char	*build_signed_number(int nbr, int size, int is_negative)
 /* unsigned number functions */
 int	unsigned_putnbr(unsigned int nbr)
 {
-	char *number;
-	int digit_count;
+	char	*number;
+	int		digit_count;
 
 	digit_count = u_cdigits(nbr);
 	number = build_unsigned_number(nbr, digit_count);
@@ -59,10 +71,10 @@ int	unsigned_putnbr(unsigned int nbr)
 
 static char	*build_unsigned_number(unsigned int nbr, int size)
 {
-	char *number;
-	
+	char	*number;
+
 	number = malloc(size + 1);
-	if(!number)
+	if (!number)
 		return (NULL);
 	while (nbr != 0)
 	{
