@@ -32,6 +32,8 @@ int	ft_printf(const char *format, ...)
 		}
 		else
 			total_bytes += my_putchar(*format);
+		if (total_bytes == -1)
+			break ;
 		format++;
 	}
 	va_end(args);

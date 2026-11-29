@@ -26,7 +26,7 @@ int	dec_to_hex(char ch, unsigned int nbr)
 	digit_count = count_hex_digits(nbr);
 	hex_number = malloc(digit_count + 1);
 	if (!hex_number)
-		return (0);
+		return (-1);
 	i = digit_count;
 	while (i > 0)
 	{
@@ -53,7 +53,7 @@ int	print_addr(void *addr)
 	digit_count = count_hex_digits(addr_number) + 2;
 	hex_number = malloc(digit_count + 1);
 	if (!hex_number)
-		return (0);
+		return (-1);
 	build_addr_number(hex_number, addr_number, digit_count);
 	write(STDOUT, hex_number, digit_count);
 	free(hex_number);

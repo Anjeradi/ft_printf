@@ -31,7 +31,7 @@ int	signed_putnbr(int nbr)
 	}
 	number = build_signed_number(nbr, digit_count, is_negative);
 	if (!number)
-		return (0);
+		return (-1);
 	write(STDOUT, number, digit_count);
 	free(number);
 	return (digit_count);
@@ -63,7 +63,7 @@ int	unsigned_putnbr(unsigned int nbr)
 	digit_count = u_cdigits(nbr);
 	number = build_unsigned_number(nbr, digit_count);
 	if (!number)
-		return (0);
+		return (-1);
 	write(STDOUT, number, digit_count);
 	free(number);
 	return (digit_count);
