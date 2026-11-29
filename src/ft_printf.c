@@ -23,9 +23,8 @@ int	ft_printf(const char *format, ...)
 	if (!format)
 		return (-1);
 	total_bytes = 0;
-	temp = 0;
 	va_start(args, format);
-	while (*format)
+	while (*format && total_bytes >= 0)
 	{
 		if (*format == '%')
 		{
@@ -35,8 +34,9 @@ int	ft_printf(const char *format, ...)
 		else
 			temp = my_putchar(*format);
 		if (temp == -1)
-			break ;
-		total_bytes += temp
+			total_bytes = temp;
+		else
+			total_bytes += temp;
 		format++;
 	}
 	va_end(args);

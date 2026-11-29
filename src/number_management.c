@@ -21,6 +21,7 @@ int	signed_putnbr(int nbr)
 	char	*number;
 	int		digit_count;
 	int		is_negative;
+	int		ret_val;
 
 	digit_count = s_cdigits(nbr);
 	is_negative = 1;
@@ -32,9 +33,9 @@ int	signed_putnbr(int nbr)
 	number = build_signed_number(nbr, digit_count, is_negative);
 	if (!number)
 		return (-1);
-	write(STDOUT, number, digit_count);
+	ret_val = write(STDOUT, number, digit_count);
 	free(number);
-	return (digit_count);
+	return (ret_val);
 }
 
 static char	*build_signed_number(int nbr, int size, int is_negative)
@@ -44,6 +45,8 @@ static char	*build_signed_number(int nbr, int size, int is_negative)
 	number = malloc(size + 1);
 	if (!number)
 		return (NULL);
+	if (nbr == 0)
+		number[0] = '0';
 	while (nbr != 0)
 	{
 		number[--size] = HEX_DIGITS[is_negative * (nbr % 10)];
@@ -59,14 +62,15 @@ int	unsigned_putnbr(unsigned int nbr)
 {
 	char	*number;
 	int		digit_count;
+	int		ret_val;
 
 	digit_count = u_cdigits(nbr);
 	number = build_unsigned_number(nbr, digit_count);
 	if (!number)
 		return (-1);
-	write(STDOUT, number, digit_count);
+	ret_val = write(STDOUT, number, digit_count);
 	free(number);
-	return (digit_count);
+	return (ret_val);
 }
 
 static char	*build_unsigned_number(unsigned int nbr, int size)
@@ -76,6 +80,8 @@ static char	*build_unsigned_number(unsigned int nbr, int size)
 	number = malloc(size + 1);
 	if (!number)
 		return (NULL);
+	if (nbr == 0)
+		number[0] = '0';
 	while (nbr != 0)
 	{
 		number[--size] = (nbr % 10) + '0';

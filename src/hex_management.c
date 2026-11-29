@@ -22,12 +22,15 @@ int	dec_to_hex(char ch, unsigned int nbr)
 	int		digit_count;
 	char	*hex_number;
 	int		i;
+	int		ret_val;
 
 	digit_count = count_hex_digits(nbr);
 	hex_number = malloc(digit_count + 1);
 	if (!hex_number)
 		return (-1);
 	i = digit_count;
+	if (nbr == 0)
+		hex_number[0] = '0';
 	while (i > 0)
 	{
 		hex_number[--i] = HEX_DIGITS[nbr % 16];
@@ -36,9 +39,9 @@ int	dec_to_hex(char ch, unsigned int nbr)
 		nbr /= 16;
 	}
 	hex_number[digit_count] = '\0';
-	write(STDOUT, hex_number, digit_count);
+	ret_val = write(STDOUT, hex_number, digit_count);
 	free(hex_number);
-	return (digit_count);
+	return (ret_val);
 }
 
 int	print_addr(void *addr)
@@ -46,6 +49,7 @@ int	print_addr(void *addr)
 	unsigned long long	addr_number;
 	int					digit_count;
 	char				*hex_number;
+	int					ret_val;
 
 	if (!addr)
 		return (my_putstr("(nil)"));
@@ -55,9 +59,9 @@ int	print_addr(void *addr)
 	if (!hex_number)
 		return (-1);
 	build_addr_number(hex_number, addr_number, digit_count);
-	write(STDOUT, hex_number, digit_count);
+	ret_val = write(STDOUT, hex_number, digit_count);
 	free(hex_number);
-	return (digit_count);
+	return (ret_val);
 }
 
 static int	count_hex_digits(unsigned long long nbr)
@@ -65,6 +69,8 @@ static int	count_hex_digits(unsigned long long nbr)
 	int	hex_count;
 
 	hex_count = 0;
+	if (nbr == 0)
+		hex_count++;
 	while (nbr > 0)
 	{
 		hex_count++;

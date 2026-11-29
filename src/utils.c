@@ -27,6 +27,8 @@ int	s_cdigits(int nbr)
 	int	count;
 
 	count = 0;
+	if (nbr == 0)
+		count++;
 	while (nbr != 0)
 	{
 		count++;
@@ -40,6 +42,8 @@ int	u_cdigits(unsigned long long nbr)
 	int	count;
 
 	count = 0;
+	if (nbr == 0)
+		count++;
 	while (nbr > 0)
 	{
 		count++;
