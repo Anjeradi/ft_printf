@@ -16,24 +16,27 @@ static int	print_arg(char ch, va_list *args);
 
 int	ft_printf(const char *format, ...)
 {
-	int		total_bytes;
+	ssize_t		total_bytes;
+	ssize_t		temp;
 	va_list	args;
 
 	if (!format)
 		return (-1);
 	total_bytes = 0;
+	temp = 0;
 	va_start(args, format);
 	while (*format)
 	{
 		if (*format == '%')
 		{
 			++format;
-			total_bytes += print_arg(*format, &args);
+			temp = print_arg(*format, &args);
 		}
 		else
-			total_bytes += my_putchar(*format);
-		if (total_bytes == -1)
+			temp = my_putchar(*format);
+		if (temp == -1)
 			break ;
+		total_bytes += temp
 		format++;
 	}
 	va_end(args);
