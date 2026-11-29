@@ -16,8 +16,8 @@ static int	print_arg(char ch, va_list *args);
 
 int	ft_printf(const char *format, ...)
 {
-	ssize_t		total_bytes;
-	ssize_t		temp;
+	ssize_t	total_bytes;
+	ssize_t	temp;
 	va_list	args;
 
 	if (!format)
